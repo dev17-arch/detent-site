@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Detent Desk: the control desk for your AI agents</title>
+<title>Detent</title>
 <link rel="canonical" href="https://detentdesk.com/">
-<meta name="description" content="Detent Desk is the control desk for your AI agents. Agents keep working, and only the steps that can't be undone wait for a person. Approve from your browser or phone; every decision is signed and recorded.">
-<meta property="og:title" content="Detent Desk: the control desk for your AI agents">
+<meta name="description" content="Detent lets AI coding agents keep working and stops them only before the steps that can't be undone. Approve on a desk device or your phone; every decision is signed and recorded.">
+<meta property="og:title" content="Detent: a control panel for AI agents">
 <meta property="og:description" content="Agents keep working. Risky steps wait for a person. Every decision is signed.">
 <meta property="og:url" content="https://detentdesk.com/">
+<meta property="og:image" content="https://detentdesk.com/img/hero_graphite.webp">
 <meta name="theme-color" content="#0B0B0C">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9.6 9.6a9.6 9.6 0 1 0 12.8 0' fill='none' stroke='%23F07A35' stroke-width='3.4' stroke-linecap='round'/%3E%3Cline x1='16' y1='4.5' x2='16' y2='15' stroke='%23FFFFFF' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +33,7 @@
       <a href="#pricing">Pricing</a>
       <a href="#faq">Questions</a>
     </nav>
-    <a class="btn btn--sm" href="#waitlist">Get early access</a>
+    <a class="btn btn--sm" data-ks href="#waitlist">Back on Kickstarter</a>
     <button class="nav__menu" id="menu" type="button" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span class="sr">Menu</span></button>
   </div>
 </header>
@@ -42,6 +43,10 @@
 <!-- ================================================================ hero -->
 <section class="hero" id="top" aria-labelledby="hero-title">
   <canvas class="hero__field" id="field" aria-hidden="true"></canvas>
+  <div class="hero__device" aria-hidden="true">
+    <img src="img/bg_wide.webp" width="2400" height="1350" alt="" fetchpriority="high">
+    <span class="hero__strip"></span>
+  </div>
   <div class="hero__in">
     <h1 class="hero__title" id="hero-title">
       <span class="line"><span>Your agents</span></span>
@@ -50,9 +55,9 @@
       <span class="line line--dim"><span>wait for you.</span></span>
     </h1>
     <div class="hero__foot">
-      <p class="hero__lede">Detent Desk is the control desk for your AI agents. Everyday work goes straight through. Steps that can't be undone, like a force push, a deploy or a payment, wait for a person. Approve from your browser or your phone. Every decision is signed and kept.</p>
+      <p class="hero__lede">Detent lets everyday agent work straight through and stops only before steps that can't be undone: a force push, a deploy, a payment. Approve on the desk device or your phone. Every decision is signed and kept.</p>
       <div class="hero__cta">
-        <a class="btn" href="#waitlist">Get early access</a>
+        <a class="btn" data-ks href="#waitlist">Back it on Kickstarter</a>
         <a class="btn btn--ghost" href="#story">See how it works</a>
       </div>
     </div>
@@ -60,6 +65,36 @@
   <div class="hero__legend" aria-hidden="true">
     <span><i class="dot dot--safe"></i>Safe, goes straight through</span>
     <span><i class="dot dot--red"></i>Risky, waits for a person</span>
+  </div>
+</section>
+
+<!-- ================================================================ scroll-locked knob -->
+<section class="lock" id="lock" aria-label="Scroll to wind the Detent knob">
+  <div class="lock__pin">
+    <div class="lock__copy">
+      <p class="lock__step" data-k="0"><span class="lock__n">A risky step arrives</span><b>The agent stops and waits.</b> Everything else keeps running.</p>
+      <p class="lock__step" data-k="1"><span class="lock__n">Keep scrolling</span><b>Wind the knob a full turn.</b> A high-risk step needs all 360 degrees.</p>
+      <p class="lock__step" data-k="2"><span class="lock__n">Then press</span><b>A reflex tap never counts.</b> The button only works once the turn is done.</p>
+      <p class="lock__step" data-k="3"><span class="lock__n">Allowed</span><b>Codex runs it, and it is recorded.</b> Who, what, when, and how.</p>
+      <div class="lock__bar" aria-hidden="true"><i id="lock-bar"></i></div>
+    </div>
+    <div class="lock__stage">
+      <div class="lock__dev" id="lock-dev">
+        <img src="img/top_high_risk.webp" width="1400" height="1010" alt="Detent seen from above: a screen showing git push --force origin main, a large knob, a small knob and an orange button.">
+        <div class="lock__scr" aria-live="polite">
+          <div class="lock__top"><span>CODEX · web-app</span><span class="lock__tier">HIGH RISK</span></div>
+          <div class="lock__cmd">git push --force<br>origin main</div>
+          <div class="lock__why">Rewrites shared history on main</div>
+          <div class="lock__deg"><span id="lock-deg">0</span>°<small>of 360°</small></div>
+          <div class="lock__meter"><i id="lock-meter"></i></div>
+          <div class="lock__hint" id="lock-hint">Wind the big knob a full turn</div>
+          <div class="lock__done" id="lock-done"><b>Allowed</b><span>Codex runs it.</span></div>
+        </div>
+        <svg class="lock__ring" viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="124" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="5"/><circle id="lock-arc" cx="130" cy="130" r="124" fill="none" stroke="#FF5448" stroke-width="5" stroke-linecap="round" stroke-dasharray="779" stroke-dashoffset="779" transform="rotate(-90 130 130)"/></svg>
+        <div class="lock__knob" id="lock-knob" aria-hidden="true"></div>
+        <div class="lock__press" id="lock-press" aria-hidden="true"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -84,8 +119,8 @@
       </article>
       <article class="step" data-step="3">
         <p class="step__n">4 of 5</p>
-        <h2>A person decides, in Detent Desk or on their phone.</h2>
-        <p>Open the request in Detent Desk, read the exact command, and approve with Face ID, Touch ID or Windows Hello. An agent can never approve itself, and one button stops every agent at once.</p>
+        <h2>A person decides, on the desk or on their phone.</h2>
+        <p>Wind the Detent knob a full turn and press, or approve with Face ID or Touch ID. A quick reflex tap never counts, and holding the button stops every agent at once.</p>
       </article>
       <article class="step" data-step="4">
         <p class="step__n">5 of 5</p>
@@ -110,8 +145,8 @@
             <p class="ask__why">Rewrites shared history on main</p>
             <div class="ask__ways">
               <div class="way way--desk">
-                <svg viewBox="0 0 64 64"><rect x="8" y="14" width="48" height="34" rx="4"/><line x1="8" y1="22" x2="56" y2="22"/><line x1="24" y1="56" x2="40" y2="56"/><line x1="32" y1="48" x2="32" y2="56"/></svg>
-                <span>Approve in Detent Desk</span>
+                <svg viewBox="0 0 64 64"><circle class="ring" cx="32" cy="32" r="26"/><circle class="arc" cx="32" cy="32" r="26"/><circle cx="32" cy="32" r="17"/><line x1="32" y1="17" x2="32" y2="23"/></svg>
+                <span>Turn and press</span>
               </div>
               <div class="way way--phone">
                 <svg viewBox="0 0 64 64"><rect x="20" y="8" width="24" height="48" rx="6"/><path class="tick" d="M26 33l4.5 4.5L39 28"/></svg>
@@ -137,23 +172,63 @@
 <section class="section" id="product" aria-labelledby="product-title">
   <div class="wrap">
     <header class="head" data-reveal>
-      <h2 id="product-title">One desk for every agent.</h2>
-      <p>Claude Code, Codex, Cursor and Devin each have their own settings. Detent Desk puts all of them under one set of rules, one review queue and one stop button.</p>
+      <h2 id="product-title">One control, wherever the work is.</h2>
+      <p>A machined desk device for people who want a physical yes. Software that works without it for everyone else.</p>
     </header>
 
     <div class="bento">
-      <!-- desk -->
-      <article class="card card--desk" data-reveal data-glow>
+      <!-- live knob -->
+      <article class="card card--demo" data-reveal data-glow>
         <div class="card__copy">
-          <h3>The review queue.</h3>
-          <p>Every risky step from every agent lands in one queue, with the exact command, which agent asked, and a plain reason why it matters. Approve, deny, or let finished work wait for review while the agent moves on.</p>
+          <h3>Effort that matches the risk.</h3>
+          <p>A high-risk step needs a full 360° wind of the big knob, then a press within five seconds. Try it: drag the knob, scroll over it, or use the arrow keys. Hold the button to deny.</p>
+          <div class="seg" role="tablist" aria-label="Example request">
+            <span class="seg__pill" aria-hidden="true"></span>
+            <button type="button" role="tab" id="tab-high" aria-selected="true" data-case="high">Force push</button>
+            <button type="button" role="tab" id="tab-normal" aria-selected="false" data-case="normal">Run tests</button>
+          </div>
         </div>
-        <ul class="queue" aria-hidden="true">
-          <li><span class="tag tag--risk">High risk</span><code>git push --force origin main</code><em>Codex · payments-api</em></li>
-          <li><span class="tag tag--risk">High risk</span><code>stripe refunds create --amount 4200</code><em>Claude Code · billing</em></li>
-          <li><span class="tag">Review</span><code>merge #218 into main</code><em>Devin · web-app</em></li>
-          <li class="is-ok"><span class="tag">Let through</span><code>npm test</code><em>Cursor · api-server</em></li>
-        </ul>
+        <div class="demo" id="demo" data-case="high">
+          <div class="demo__body">
+            <div class="screen" aria-live="polite">
+              <div class="screen__top"><span id="d-agent">Codex · web-app</span><span class="screen__tier" id="d-tier">High risk</span></div>
+              <code class="screen__cmd" id="d-cmd">git push --force origin main</code>
+              <p class="screen__why" id="d-why">Rewrites shared history on main</p>
+              <div class="screen__meter" id="d-meter-wrap">
+                <span class="screen__deg" id="d-deg">0°</span><span class="screen__of" id="d-of">of 360°</span>
+                <div class="meter"><div class="meter__fill" id="d-meter"></div></div>
+              </div>
+              <div class="screen__choice" id="d-choice" hidden><span class="pick" id="d-deny">Deny</span><span class="pick is-on" id="d-allow">Allow</span></div>
+              <p class="screen__hint" id="d-hint">Wind the big knob a full turn</p>
+            </div>
+            <div class="controls">
+              <div class="knob" id="knob" role="slider" tabindex="0" aria-label="Big knob" aria-valuemin="0" aria-valuemax="360" aria-valuenow="0" aria-valuetext="0 degrees">
+                <svg viewBox="0 0 120 120" aria-hidden="true">
+                  <defs><radialGradient id="kg" cx="38%" cy="30%" r="80%"><stop offset="0" stop-color="#f4f4f2"/><stop offset=".55" stop-color="#b6b7b5"/><stop offset="1" stop-color="#6f706f"/></radialGradient></defs>
+                  <g class="knob__ticks"></g>
+                  <g id="knob-rot">
+                    <circle cx="60" cy="60" r="44" fill="url(#kg)"/>
+                    <circle cx="60" cy="60" r="44" fill="none" stroke="#565757" stroke-width="1.2" stroke-dasharray="1.4 1.6"/>
+                    <circle cx="60" cy="60" r="34" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".8"/>
+                    <circle cx="60" cy="27" r="2.6" fill="#2a2b2d"/>
+                  </g>
+                </svg>
+              </div>
+              <button type="button" class="press" id="press" aria-describedby="d-hint">Press</button>
+            </div>
+          </div>
+          <div class="demo__strip" id="d-strip" aria-hidden="true"></div>
+          <button type="button" class="demo__again" id="again" hidden>Run it again</button>
+        </div>
+      </article>
+
+      <!-- device -->
+      <article class="card card--device" data-reveal data-glow>
+        <img src="img/bg_tall.webp" width="1200" height="1800" alt="Detent in graphite: a low aluminium slab with a screen, a large knurled knob, a small knob and an orange button." loading="lazy">
+        <div class="card__over">
+          <h3>Machined from one block.</h3>
+          <p>124 × 76 mm aluminium, 2.41-inch AMOLED, a 30 mm knurled steel knob. It shows the exact command, not a coloured light.</p>
+        </div>
       </article>
 
       <!-- stop -->
@@ -162,8 +237,8 @@
           <span class="stopviz__btn"></span>
           <span class="stopviz__ring"></span>
         </div>
-        <h3>One button. Everything stops.</h3>
-        <p>From Detent Desk or your phone, every running agent stops at its next step. It's recorded, and starting again is one click away.</p>
+        <h3>Hold two seconds. Everything stops.</h3>
+        <p>Every running agent stops at its next step. It's recorded, and starting again is one message away.</p>
       </article>
 
       <!-- phone -->
@@ -171,7 +246,7 @@
         <div class="phoneviz" aria-hidden="true">
           <div class="phoneviz__card"><b>git push --force origin main</b><span>Codex in payments-api</span><i>Approve with Face ID</i></div>
         </div>
-        <h3>Approve from anywhere.</h3>
+        <h3>No device? Use your phone.</h3>
         <p>Approve with Face ID, Touch ID or Windows Hello. Each approval is a fresh passkey signature tied to that one action.</p>
       </article>
 
@@ -198,7 +273,7 @@
 <section class="section section--line" id="teams" aria-labelledby="teams-title">
   <div class="wrap">
     <header class="head" data-reveal>
-      <h2 id="teams-title">Built for one developer, or ten thousand.</h2>
+      <h2 id="teams-title">Built for one desk, or ten thousand.</h2>
     </header>
     <div class="tabs" data-reveal>
       <div class="tabs__list" role="tablist" aria-label="Who it's for">
@@ -211,7 +286,7 @@
           <div class="facts">
             <div><h3>Runs on your computer</h3><p>No account, no cloud. The software listens only to your own machine.</p></div>
             <div><h3>Your rules</h3><p>Move a command you trust down a level, or add your own deploy script to the high-risk list.</p></div>
-            <div><h3>Fails safe</h3><p>If Detent is offline or nobody answers in 110 seconds, your agent asks on screen the way it always did.</p></div>
+            <div><h3>Fails safe</h3><p>Unplugged or no answer in 110 seconds, and your agent asks on screen the way it always did.</p></div>
             <div><h3>Review the result</h3><p>Queue a finished merge or deploy and keep working. It runs only once you approve it.</p></div>
           </div>
         </div>
@@ -233,28 +308,28 @@
 <section class="section section--line" id="pricing" aria-labelledby="pricing-title">
   <div class="wrap">
     <header class="head" data-reveal>
-      <h2 id="pricing-title">Free for one. Simple for teams.</h2>
-      <p>Planned prices in US dollars. Early-access teams try Detent for Teams free.</p>
+      <h2 id="pricing-title">Back it early, pay less.</h2>
+      <p>Planned prices in US dollars. Follow the campaign on Kickstarter to get the $149 early-bird price.</p>
     </header>
     <div class="prices">
-      <article class="price" data-reveal data-glow>
-        <h3>Individual</h3><p class="price__n">Free</p>
-        <p>Detent Desk on your own computer, every supported agent, your own rules and full records.</p>
-      </article>
       <article class="price price--lead" data-reveal data-glow>
+        <h3>Early bird</h3><p class="price__n">$149</p>
+        <p>First 100 Kickstarter backers. Detent in graphite or silver, USB-C cable.</p>
+      </article>
+      <article class="price" data-reveal data-glow>
+        <h3>Campaign</h3><p class="price__n">$169</p>
+        <p>Every backer after the first 100.</p>
+      </article>
+      <article class="price" data-reveal data-glow>
+        <h3>Store</h3><p class="price__n">$199</p>
+        <p>After the campaign ships. The software for one Detent is always free.</p>
+      </article>
+      <article class="price" data-reveal data-glow>
         <h3>Teams</h3><p class="price__n">$15<small> / developer / month</small></p>
-        <p>Company rules on every computer, a shared review queue, approval records and passkey approvals.</p>
-      </article>
-      <article class="price" data-reveal data-glow>
-        <h3>Regulated</h3><p class="price__n">$39<small> / developer / month</small></p>
-        <p>Two-person approval, audit reports and rule packs for banking, healthcare and pharma.</p>
-      </article>
-      <article class="price" data-reveal data-glow>
-        <h3>Enterprise</h3><p class="price__n">Talk to us</p>
-        <p>Your own server inside your network, single sign-on and directory sync.</p>
+        <p>Company rules on every computer, approval records, passkey approvals. Regulated plan from $39.</p>
       </article>
     </div>
-    <p class="prices__cta" data-reveal><a class="btn" href="#waitlist">Get early access</a></p>
+    <p class="prices__cta" data-reveal><a class="btn" data-ks href="#waitlist">Back it on Kickstarter</a></p>
   </div>
 </section>
 
@@ -264,12 +339,11 @@
     <header class="head" data-reveal><h2 id="faq-title">Questions</h2></header>
     <div class="faq" data-reveal>
       <details><summary>Won't this slow my agents down?</summary><div><p>No. By default Detent only asks before steps that can't be undone, like a force push, a deploy or a merge into main. Everything else goes straight through, and finished work can wait for review while the agent moves on.</p></div></details>
-      <details><summary>Can an agent approve its own request?</summary><div><p>No. A risky step only goes ahead after a passkey check with your face, fingerprint or PIN. Nothing an agent prints or sends can pass that check.</p></div></details>
+      <details><summary>Can an agent approve its own request?</summary><div><p>No. A risky step only goes ahead after a turn and press on the device, or a passkey check with your face, fingerprint or PIN on your phone. Nothing an agent prints or sends can do either.</p></div></details>
       <details><summary>Does anything leave my computer?</summary><div><p>Not for individuals: there is no account and no cloud service. Companies connect computers to their own Detent server, which they can run inside their own network.</p></div></details>
-      <details><summary>What happens if Detent is offline?</summary><div><p>Nothing breaks. If nobody answers within 110 seconds, your agent shows its normal approval prompt on screen.</p></div></details>
-      <details><summary>Does Detent help with audits and AI rules?</summary><div><p>It keeps the record auditors ask for: the person's name, the date and time, and what the decision meant, each line chained to the one before. The one-button stop for every agent is the kind of stop control the EU AI Act describes. Detent is one control, not a certificate; what applies to you depends on your company.</p></div></details>
-      <details><summary>Do I need any hardware?</summary><div><p>No. Detent Desk is software. It runs in your browser and on your phone, with nothing to buy or plug in.</p></div></details>
-      <details><summary>When can I use it?</summary><div><p>Detent Desk is opening to a small group of early-access developers and teams first. Join the list below and we'll invite you as places open.</p></div></details>
+      <details><summary>What happens if Detent is unplugged?</summary><div><p>Nothing changes for your agent. If nobody answers within 110 seconds, it shows its normal approval prompt on screen.</p></div></details>
+      <details><summary>Does Detent help with audits and AI rules?</summary><div><p>It keeps the record auditors ask for: the person's name, the date and time, and what the decision meant, each line chained to the one before. Holding the button to stop every agent is the kind of stop control the EU AI Act describes. Detent is one control, not a certificate; what applies to you depends on your company.</p></div></details>
+      <details><summary>When does it ship?</summary><div><p>The working prototype is being built now. The Kickstarter follows once developers have used it daily. Follow the Kickstarter page to hear the date first.</p></div></details>
     </div>
   </div>
 </section>
@@ -278,12 +352,13 @@
 <section class="waitlist" id="waitlist" aria-labelledby="wl-title">
   <div class="wrap waitlist__grid">
     <div data-reveal>
-      <h2 id="wl-title">Get early access.</h2>
-      <p class="waitlist__lede">Detent Desk is opening to a small group of developers and teams first. Early-access teams use Detent for Teams free and help decide what gets built next.</p>
+      <h2 id="wl-title">Get the early-bird price.</h2>
+      <p class="waitlist__lede">The first 100 backers on Kickstarter get Detent for $149. Follow the campaign and Kickstarter tells you the moment it opens.</p>
+      <a class="btn btn--lg" data-ks href="#waitlist">Back it on Kickstarter</a>
     </div>
     <div class="wl card" data-reveal data-glow>
       <form class="wl__form" id="wl-form" novalidate>
-        <p class="wl__intro">Join the early-access list.</p>
+        <p class="wl__intro">Not on Kickstarter? Get one email when it launches.</p>
         <div class="field">
           <label for="wl-email">Email</label>
           <input id="wl-email" name="email" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required aria-describedby="wl-email-msg">
@@ -302,13 +377,13 @@
           <label for="wl-runs">How many run at once, usually? <span class="opt">Optional</span></label>
           <select id="wl-runs" name="runs"><option value="">Choose</option><option value="1">One</option><option value="2-3">Two or three</option><option value="4+">Four or more</option></select>
         </div>
-        <button class="btn btn--ghost btn--wide" id="wl-submit" type="submit">Request early access</button>
+        <button class="btn btn--ghost btn--wide" id="wl-submit" type="submit">Email me at launch</button>
         <p class="wl__status" id="wl-status" role="status" aria-live="polite"></p>
         <p class="wl__fine">We use your email only to tell you about Detent. <a href="privacy.html">Privacy</a></p>
       </form>
       <div class="wl__done" id="wl-done" hidden>
         <h3>One last tap.</h3>
-        <p>Press <b>Submit</b> on the form that just opened in a new tab. Then we'll write to <b id="wl-done-email"></b> when your invite is ready.</p>
+        <p>Press <b>Submit</b> on the form that just opened in a new tab. Then we'll write to <b id="wl-done-email"></b> when the campaign opens.</p>
         <button type="button" class="link" id="wl-again">Add another email</button>
       </div>
     </div>
@@ -326,6 +401,8 @@
 </footer>
 
 <script src="js/v2.js"></script>
+<script src="js/wind.js"></script>
+<script src="js/lock.js"></script>
 <script src="js/waitlist.js"></script>
 </body>
 </html>

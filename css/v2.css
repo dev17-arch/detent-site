@@ -468,14 +468,3 @@ h1, h2, h3 { text-wrap: balance; }
   .lock__stage { width: 130%; margin-left: -15%; }
 }
 @media (prefers-reduced-motion: reduce) { .lock__step { transition: none; } }
-
-/* ------------------------------------------------------------------ Detent Desk review queue */
-.card--desk { grid-column: span 12; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 28px; align-items: center; }
-.queue { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
-.queue li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 12px 14px; border-radius: var(--r-sm); background: var(--s2); box-shadow: 0 0 0 1px var(--line-2) inset; }
-.queue li .tag { grid-row: span 2; }
-.queue li code { font: 500 13px/1.4 var(--mono); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.queue li em { font-style: normal; font-size: 12px; color: var(--faint); }
-.queue li.is-ok { opacity: .6; }
-@media (max-width: 860px) { .card--desk { grid-template-columns: 1fr; } }
-.queue .tag:not(.tag--risk) { background: rgba(255,255,255,.05); color: var(--dim); }
