@@ -16,32 +16,60 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" />
-    <script type="module" crossorigin src="./assets/index-ojjQL7KD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B_U_88AJ.css">
+    <script type="module" crossorigin src="./assets/index-CPrHY8bQ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DVaKJpaN.css">
   </head>
   <body class="is-locked">
     <div id="root"></div>
     <div class="content" id="content">
-    <!-- HOW -->
-    <section class="how" id="how">
-      <h2 class="h">How it works</h2>
-      <ol class="steps5">
-        <li><span>1</span><div><h3>Agents run for hours now, several at once.</h3><p>A single afternoon can mean hundreds of commands across a handful of projects. Approve each one and the agent crawls. Approve none and nobody checks the steps that matter.</p></div></li>
-        <li><span>2</span><div><h3>Every action gets a risk level before anything runs.</h3><p>Reading files and running tests are let through. A force push to main, a production deploy or a refund is marked high risk. Companies set their own rules; the default ones work on day one.</p></div></li>
-        <li><span>3</span><div><h3>Only the high-risk steps stop.</h3><p>The agent keeps working on everything else. One question waits, with the full command and a plain reason why it matters.</p></div></li>
-        <li><span>4</span><div><h3>A person decides, on the desk or on their phone.</h3><p>Wind the Detent knob a full turn and press, or approve with Face ID or Touch ID. A quick reflex tap never counts, and holding the button stops every agent at once.</p></div></li>
-        <li><span>5</span><div><h3>Every decision is signed and chained.</h3><p>Who approved, what, when, and how. Each record links to the one before, so a changed or deleted line shows up. Export it, or hand the auditor a ready report.</p></div></li>
-      </ol>
-    </section>
-    <!-- STOP -->
-    <section class="stop" id="stop">
-      <div>
-        <h2 class="h rv"><span>Hold two seconds.</span></h2>
-        <h2 class="h rv" style="opacity:.4"><span>Everything stops.</span></h2>
-        <p>Every running agent stops at its next step. It's recorded, and starting again is one message away.</p>
+    <!-- HOW: a console you scrub through with the scroll -->
+    <section class="con" id="how" aria-label="How it works">
+      <div class="con__pin">
+        <div class="con__copy">
+          <p class="con__label">How it works</p>
+          <ol class="con__steps" id="conSteps">
+            <li class="is-on"><b>01</b><h3>Agents run for hours now, several at once.</h3><p>A single afternoon can mean hundreds of commands across a handful of projects. Approve each one and the agent crawls. Approve none and nobody checks the steps that matter.</p></li>
+            <li><b>02</b><h3>Every action gets a risk level before anything runs.</h3><p>Reading files and running tests are let through. A force push to main, a production deploy or a refund is marked high risk. Companies set their own rules; the default ones work on day one.</p></li>
+            <li><b>03</b><h3>Only the high-risk steps stop.</h3><p>The agent keeps working on everything else. One question waits, with the full command and a plain reason why it matters.</p></li>
+            <li><b>04</b><h3>A person decides, on the desk or on their phone.</h3><p>Wind the Detent knob a full turn and press, or approve with Face ID or Touch ID. A quick reflex tap never counts.</p></li>
+            <li><b>05</b><h3>Every decision is signed and chained.</h3><p>Who approved, what, when, and how. Each record links to the one before, so a changed or deleted line shows up.</p></li>
+          </ol>
+          <div class="con__ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="con__screen" id="console" aria-hidden="true">
+          <div class="con__bar"><span class="dots"><i></i><i></i><i></i></span><span>detent watch</span><span id="conCount">0 commands today</span></div>
+          <div class="lanes" id="lanes">
+            <div class="lane" data-i="0"><header><b>Codex</b><span>payments-api</span><em>running</em></header><ul></ul></div>
+            <div class="lane" data-i="1"><header><b>Claude Code</b><span>web-app</span><em>running</em></header><ul></ul></div>
+            <div class="lane" data-i="2"><header><b>Cursor</b><span>mobile</span><em>running</em></header><ul></ul></div>
+            <div class="lane" data-i="3"><header><b>Devin</b><span>infra</span><em>running</em></header><ul></ul></div>
+          </div>
+          <div class="gate" id="gate">
+            <svg class="dial" viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="dial__track"/><circle cx="60" cy="60" r="52" class="dial__fill" id="dialFill" pathLength="360" stroke-dasharray="360" stroke-dashoffset="360"/><g id="dialTick"><line x1="102" y1="60" x2="116" y2="60"/></g></svg>
+            <div class="gate__text">
+              <p class="gate__who">Codex in payments-api <span class="pill" id="gatePill">High risk</span></p>
+              <code>git push --force origin main</code>
+              <p class="gate__why" id="gateWhy">Rewrites shared history on main. Waiting for a person.</p>
+              <p class="gate__deg"><b id="gateDeg">0°</b> of 360°, then press</p>
+            </div>
+          </div>
+          <ol class="minichain" id="minichain"></ol>
+        </div>
       </div>
-      <div class="holdbox">
-        <button class="hold" id="hold" type="button" aria-describedby="holdmsg" aria-label="Hold to stop every agent"><svg viewBox="0 0 328 164" preserveAspectRatio="none" aria-hidden="true"><rect id="hring" x="2" y="2" width="324" height="160" rx="80" fill="none" stroke="#F6F6F4" stroke-width="2" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg></button>
+    </section>
+
+    <!-- STOP -->
+    <section class="halt" id="stop">
+      <div class="halt__copy">
+        <h2 class="big rv"><span>Hold two seconds.</span></h2>
+        <h2 class="big rv dim"><span>Everything stops.</span></h2>
+        <p>Every running agent stops at its next step. It's recorded, and starting again is one message away. Try it.</p>
+      </div>
+      <div class="halt__rig">
+        <button class="hold" id="hold" type="button" aria-describedby="holdmsg" aria-label="Hold to stop every agent">
+          <svg viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="104" class="hold__track"/><circle id="hring" cx="110" cy="110" r="104" class="hold__ring" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+          <span class="hold__face"><span class="hold__label">Hold</span></span>
+        </button>
         <p class="holdmsg" id="holdmsg" aria-live="polite">Press and hold the button.</p>
         <ul class="agents" id="agents">
           <li><span>Codex in payments-api</span><span>running</span></li>
@@ -52,73 +80,101 @@
       </div>
     </section>
 
-    <!-- PHONE -->
+    <!-- PHONE: turns to face you, then Face ID approves -->
     <section class="phone" id="phone">
-      <div>
-        <h2 class="h rv"><span>No device? Use your phone.</span></h2>
-        <p>Approve with Face ID, Touch ID or Windows Hello. Each approval is a fresh passkey signature tied to that one action.</p>
+      <div class="phone__pin">
+        <div class="phone__copy">
+          <h2 class="big rv"><span>No device?</span></h2>
+          <h2 class="big rv dim"><span>Use your phone.</span></h2>
+          <p>Approve with Face ID, Touch ID or Windows Hello. Each approval is a fresh passkey signature tied to that one action, so it can't be replayed for another.</p>
+        </div>
+        <div class="phone__stage">
+          <div class="ph" id="ph">
+            <div class="ph__body">
+              <div class="scr">
+                <div class="isl"></div>
+                <p class="ph__time">14:01</p>
+                <div class="sheet" id="sheet">
+                  <small>Codex in payments-api</small>
+                  <code>stripe refunds create --amount 4200</code>
+                  <small class="red">Moves money back to a customer</small>
+                  <div class="fid" id="fid"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" pathLength="100" id="fidRing"/><path d="M19 31l7 7 15-16" pathLength="100" id="fidTick"/></svg></div>
+                  <p id="fidText">Approve with Face ID</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="ph" id="ph"><div class="scr"><div class="isl"></div><div class="sheet"><small>Codex in payments-api</small><code>git push --force origin main</code><small>Rewrites shared history on main</small><div class="fid"></div><p>Approve with Face ID</p></div></div></div>
     </section>
 
     <!-- AGENTS -->
-    <section class="ticker" id="agentsx">
-      <div class="head">
-        <h2 class="h rv"><span>Works with the agents you already run.</span></h2>
+    <section class="marq" id="agentsx">
+      <div class="marq__head">
+        <h2 class="big rv"><span>Works with the agents you already run.</span></h2>
         <p>One install command connects each agent's own approval hook. Anything else, from a script to a git hook, can call <code>detent ask</code>.</p>
       </div>
-      <div class="line" id="line1"><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>GitHub Copilot CLI</span><span>Gemini CLI</span><span>Devin</span><span>Claude Code</span><span>Codex</span></div>
+      <div class="marq__row" id="row1" aria-hidden="true"><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>Gemini CLI</span><span>Claude Code</span><span>Codex</span><span>Cursor</span><span>Gemini CLI</span></div>
+      <div class="marq__row marq__row--out" id="row2" aria-hidden="true"><span>Devin</span><span>GitHub Copilot CLI</span><span>your own scripts</span><span>Devin</span><span>GitHub Copilot CLI</span><span>your own scripts</span></div>
+      <p class="sr-only">Works with Claude Code, Codex, Cursor, Gemini CLI, Devin, GitHub Copilot CLI and your own scripts.</p>
     </section>
 
-    <!-- RECORD -->
-    <section class="rec" id="record">
-      <div>
-        <h2 class="h rv"><span>A record nobody can quietly edit.</span></h2>
-        <p>Name, time and meaning on every decision, each chained to the one before with SHA-256. Export as CSV or JSON.</p>
+    <!-- RECORD: a hash chain you can try to tamper with -->
+    <section class="ledger" id="record">
+      <div class="ledger__copy">
+        <h2 class="big rv"><span>A record nobody</span></h2>
+        <h2 class="big rv"><span>can quietly edit.</span></h2>
+        <p>Name, time and meaning on every decision, each chained to the one before with SHA-256. Change one line and every line after it stops matching. Export as CSV or JSON.</p>
+        <div class="ledger__try">
+          <button class="btn btn--ghost" id="tamper" type="button">Quietly approve #4810</button>
+          <button class="btn btn--ghost" id="restore" type="button" hidden>Put it back</button>
+        </div>
+        <p class="intact" id="intact" aria-live="polite"><i></i><span>4,812 records intact</span></p>
       </div>
-      <div>
-        <ol class="chain" id="chain">
-          <li><div class="r1"><span>#4812</span><span>prev 9f3a…c21e</span></div><code>git push --force origin main</code><div class="who">Approved by a person, Aisha Khan, 14:02:11</div></li>
-          <li><div class="r1"><span>#4811</span><span>prev 51be…07aa</span></div><code>terraform destroy</code><div class="who">Blocked by a team rule</div></li>
-          <li><div class="r1"><span>#4810</span><span>prev e04c…9b13</span></div><code>npm test</code><div class="who">Let through by rules</div></li>
-        </ol>
-        <p class="intact"><i></i>4,812 records intact</p>
-      </div>
+      <ol class="blocks" id="blocks"></ol>
     </section>
 
     <!-- AUDIENCE -->
-    <section class="aud" id="teams">
-      <div class="head">
-        <h2 class="h rv"><span>Built for one desk, or ten thousand.</span></h2>
-        <div class="tabs" role="tablist" aria-label="Who it's for"><button role="tab" aria-selected="true" aria-controls="t-dev" id="tb-dev">For developers</button><button role="tab" aria-selected="false" aria-controls="t-co" id="tb-co">For companies</button></div>
-      </div>
-      <div class="feat" id="t-dev" role="tabpanel" aria-labelledby="tb-dev">
-        <div><h3>Runs on your computer</h3><p>No account, no cloud. The software listens only to your own machine.</p></div>
-        <div><h3>Your rules</h3><p>Move a command you trust down a level, or add your own deploy script to the high-risk list.</p></div>
-        <div><h3>Fails safe</h3><p>Unplugged or no answer in 110 seconds, and your agent asks on screen the way it always did.</p></div>
-        <div><h3>Review the result</h3><p>Queue a finished merge or deploy and keep working. It runs only once you approve it.</p></div>
-      </div>
-      <div class="feat" id="t-co" role="tabpanel" aria-labelledby="tb-co" hidden>
-        <div><h3>Company rules everywhere</h3><p>Set what needs approval once; every developer's computer follows it. Rule packs for banking, healthcare, pharma and e-commerce.</p></div>
-        <div><h3>Your server, your sign-in</h3><p>Runs inside your network, with Okta, Entra ID or Google sign-in and directory sync that removes leavers at once.</p></div>
-        <div><h3>Two-person approval</h3><p>Payments, production deploys or changes to the rules themselves can need a second approver.</p></div>
-        <div><h3>Audit-ready</h3><p>Reports for SOC 2, FINRA, FDA Part 11 and the EU AI Act, plus Splunk, Datadog, Jira, ServiceNow, Teams and GitHub.</p></div>
+    <section class="split" id="teams">
+      <h2 class="big rv"><span>Built for one desk, or ten thousand.</span></h2>
+      <div class="split__cols">
+        <div class="col">
+          <p class="col__n"><b data-count="1">1</b> desk</p>
+          <p class="col__who">For developers</p>
+          <ul>
+            <li><h3>Runs on your computer</h3><p>No account, no cloud. The software listens only to your own machine.</p></li>
+            <li><h3>Your rules</h3><p>Move a command you trust down a level, or add your own deploy script to the high-risk list.</p></li>
+            <li><h3>Fails safe</h3><p>Unplugged or no answer in 110 seconds, and your agent asks on screen the way it always did.</p></li>
+            <li><h3>Review the result</h3><p>Queue a finished merge or deploy and keep working. It runs only once you approve it.</p></li>
+          </ul>
+        </div>
+        <div class="col">
+          <p class="col__n"><b data-count="10000">10,000</b> desks</p>
+          <p class="col__who">For companies</p>
+          <ul>
+            <li><h3>Company rules everywhere</h3><p>Set what needs approval once; every developer's computer follows it. Rule packs for banking, healthcare, pharma and e-commerce.</p></li>
+            <li><h3>Your server, your sign-in</h3><p>Runs inside your network, with Okta, Entra ID or Google sign-in and directory sync that removes leavers at once.</p></li>
+            <li><h3>Two-person approval</h3><p>Payments, production deploys or changes to the rules themselves can need a second approver.</p></li>
+            <li><h3>Audit-ready</h3><p>Reports for SOC 2, FINRA, FDA Part 11 and the EU AI Act, plus Splunk, Datadog, Jira, ServiceNow, Teams and GitHub.</p></li>
+          </ul>
+        </div>
       </div>
       <p class="note">Detent for Teams is in early testing. <a href="#waitlist">Join the waitlist</a> and mention your company to try it free.</p>
     </section>
 
-    <!-- PRICING -->
-    <section class="price" id="pricing">
-      <div class="head">
-        <h2 class="h rv"><span>Back it early, pay less.</span></h2>
-        <p>Planned prices in US dollars. Follow the campaign on Kickstarter to get the $149 early-bird price.</p>
+    <!-- PRICING: the price climbs the later you come -->
+    <section class="ladder" id="pricing">
+      <div class="ladder__head">
+        <h2 class="big rv"><span>Back it early, pay less.</span></h2>
+        <p>Planned prices in US dollars. The earlier you come in, the less you pay.</p>
       </div>
-      <div class="tiers">
-        <div class="tier hl"><h3>Early bird</h3><b>$149</b><p>First 100 Kickstarter backers. Detent in graphite or silver, USB-C cable.</p></div>
-        <div class="tier"><h3>Campaign</h3><b>$169</b><p>Every backer after the first 100.</p></div>
-        <div class="tier"><h3>Store</h3><b>$199</b><p>After the campaign ships. The software for one Detent is always free.</p></div>
-        <div class="tier"><h3>Teams</h3><b>$15<small>/ developer / month</small></b><p>Company rules on every computer, approval records, passkey approvals. Regulated plan from $39.</p></div>
+      <div class="rungs" id="rungs">
+        <svg class="rungs__line" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path id="rungPath" d="M0 298 L333 298 L333 231 L666 231 L666 162 L1000 162" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
+        <div class="rung rung--hl"><p class="when">First 100 Kickstarter backers</p><b>$149</b><h3>Early bird</h3><p>Detent in graphite or silver, with a USB-C cable.</p></div>
+        <div class="rung"><p class="when">Rest of the campaign</p><b>$169</b><h3>Campaign</h3><p>Every backer after the first 100.</p></div>
+        <div class="rung"><p class="when">After it ships</p><b>$199</b><h3>Store</h3><p>The software for one Detent is always free.</p></div>
       </div>
+      <div class="teamsprice"><h3>Teams</h3><p><b>$15</b> per developer, per month. Company rules on every computer, approval records and passkey approvals. Regulated plan from $39.</p></div>
       <div class="cta"><a class="btn solid" data-ks href="#waitlist"><i></i>Back it on Kickstarter</a></div>
     </section>
 
