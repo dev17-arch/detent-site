@@ -13,14 +13,37 @@
     <link rel="canonical" href="https://detentdesk.com/" />
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M9.6 9.6a9.6 9.6 0 1 0 12.8 0' fill='none' stroke='%23F07A35' stroke-width='3.4' stroke-linecap='round'/%3E%3Cline x1='16' y1='4.5' x2='16' y2='15' stroke='%23FFFFFF' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E" />
     <style>html{background:#000}</style>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" />
-    <script type="module" crossorigin src="./assets/index-CcuFZaJs.js"></script>
+    <!-- Instrument Sans, served from this site (no third-party request), preloaded so text doesn't jump when it arrives -->
+    <link rel="preload" href="./fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <style>@font-face{font-family:Instrument Sans;font-style:normal;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(./fonts/instrument-sans-latin-standard-normal.woff2)format("woff2")}#root[data-ssr]>*{opacity:0}@font-face{font-family:Instrument Sans;font-style:italic;font-weight:400 700;font-stretch:75% 100%;font-display:swap;src:url(./fonts/instrument-sans-latin-standard-italic.woff2)format("woff2")}</style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": "https://detentdesk.com/#org",
+          "name": "Detent",
+          "url": "https://detentdesk.com/",
+          "description": "A desk console for AI agents: everyday work goes straight through, and steps that can't be undone wait for one physical yes.",
+          "founder": { "@type": "Person", "name": "Devvrat Pathak", "url": "https://devvratpathak.com/" }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://detentdesk.com/#website",
+          "url": "https://detentdesk.com/",
+          "name": "Detent",
+          "publisher": { "@id": "https://detentdesk.com/#org" }
+        }
+      ]
+    }
+    </script>
+    <script type="module" crossorigin src="./assets/index-Bc1Gt-YU.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DVaKJpaN.css">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Won't this slow my agents down?","acceptedAnswer":{"@type":"Answer","text":"No. By default Detent only asks before steps that can't be undone, like a force push, a deploy or a merge into main. Everything else goes straight through, and finished work can wait for review while the agent moves on."}},{"@type":"Question","name":"Can an agent approve its own request?","acceptedAnswer":{"@type":"Answer","text":"No. A risky step only goes ahead after a turn and press on the device, or a passkey check with your face, fingerprint or PIN on your phone. Nothing an agent prints or sends can do either."}},{"@type":"Question","name":"Does anything leave my computer?","acceptedAnswer":{"@type":"Answer","text":"Not for individuals: there is no account and no cloud service. Companies connect computers to their own Detent server, which they can run inside their own network."}},{"@type":"Question","name":"What happens if Detent is unplugged?","acceptedAnswer":{"@type":"Answer","text":"Nothing changes for your agent. If nobody answers within 110 seconds, it shows its normal approval prompt on screen."}},{"@type":"Question","name":"Does Detent help with audits and AI rules?","acceptedAnswer":{"@type":"Answer","text":"It keeps the record auditors ask for: the person's name, the date and time, and what the decision meant, each line chained to the one before. Holding the button to stop every agent is the kind of stop control the EU AI Act describes. Detent is one control, not a certificate; what applies to you depends on your company."}},{"@type":"Question","name":"When does it ship?","acceptedAnswer":{"@type":"Answer","text":"The working prototype is being built now. The Kickstarter follows once developers have used it daily. Follow the Kickstarter page to hear the date first."}}]}</script>
   </head>
   <body class="is-locked">
-    <div id="root"></div>
+    <div id="root" data-ssr><canvas class="_gl_qlo5b_1" aria-hidden="true"></canvas><div class="_ui_qlo5b_9"><div class="_veil_qlo5b_16"></div><nav class="_nav_yqa52_1"><a class="_logo_yqa52_13" href="#overview" aria-label="Detent"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9.6 9.6a9.6 9.6 0 1 0 12.8 0" fill="none" stroke="#F07A35" stroke-width="3.4" stroke-linecap="round"></path><line x1="16" y1="4.5" x2="16" y2="15" stroke="currentColor" stroke-width="3.4" stroke-linecap="round"></line></svg>detent</a><div class="_links_yqa52_29"><a href="#overview" class="_active_yqa52_42" aria-current="true">Overview</a><a href="#controls">The controls</a><a href="#inside">Inside</a><a href="#knob">The knob</a></div><a class="_button_rj1e6_1 _small_rj1e6_23" href="#waitlist">Back on Kickstarter</a></nav><header class="_hero_165tz_1"><h1>The risky steps <br/><em>wait for you.</em></h1><p class="_lede_165tz_15">A desk console for AI agents. Everyday work goes straight through; a force push, a deploy or a payment waits for one physical yes.</p><div class="_cta_165tz_22"><a class="_button_rj1e6_1" href="#waitlist">Back it on Kickstarter · $149</a><span class="_cue_165tz_32">Scroll to look inside <span class="_arrow_165tz_36">↓</span></span></div></header><section class="_panel_jvdyj_1 _inside_jvdyj_36"><p class="_eyebrow_jvdyj_14">Inside</p><h2>Five layers. <br/>One physical yes.</h2></section><section class="_panel_jvdyj_1 _controls_jvdyj_40"><p class="_eyebrow_jvdyj_14">The controls</p><h2>Read it, turn it, <br/><em>then press.</em></h2></section><div class="_labels_kyxwc_58"><div class="_label_kyxwc_1 _left_kyxwc_39" data-layer="controls"><div class="_box_kyxwc_10"><b>Controls</b><span>30 mm knurled steel knob · one button</span></div></div><div class="_label_kyxwc_1 _left_kyxwc_39" data-layer="display"><div class="_box_kyxwc_10"><b>Display</b><span>2.41-inch AMOLED · shows the exact command</span></div></div><div class="_label_kyxwc_1 _left_kyxwc_39" data-layer="shell"><div class="_box_kyxwc_10"><b>Body</b><span>124 × 76 mm aluminium · light bar</span></div></div><div class="_label_kyxwc_1 _left_kyxwc_39" data-layer="board"><div class="_box_kyxwc_10"><b>Controller board</b><span>Reads every turn of the knob</span></div></div><div class="_label_kyxwc_1 _left_kyxwc_39" data-layer="base"><div class="_box_kyxwc_10"><b>Base plate</b><span>Rubber feet · USB-C</span></div></div><div class="_label_kyxwc_1 _right_kyxwc_49" data-part="cap"><div class="_box_kyxwc_10"><b>Big knob</b><span>30 mm knurled steel</span></div></div><div class="_label_kyxwc_1 _right_kyxwc_49" data-part="ring"><div class="_box_kyxwc_10"><b>Detent ring</b><span>A click you can feel as it turns</span></div></div><div class="_label_kyxwc_1 _right_kyxwc_49" data-part="encoder"><div class="_box_kyxwc_10"><b>Rotary encoder</b><span>Counts the full 360° turn</span></div></div></div><section class="_panel_jvdyj_1 _knob_jvdyj_45"><p class="_eyebrow_jvdyj_14">The big knob</p><h2>A full turn <br/>for every <br/><em>risky step.</em></h2><p class="_body_jvdyj_30">A high-risk step needs all 360 degrees, then a press within five seconds. A quick reflex tap never counts.</p></section><section class="_final_118zy_1"><h2>Approve only <br/><em>what matters.</em></h2><p>Detent, in graphite or silver. The first 100 backers pay $149.</p><div class="_buttons_118zy_21"><a class="_button_rj1e6_1" href="#waitlist">Back it on Kickstarter · $149</a><a class="_button_rj1e6_1  _ghost_rj1e6_28" href="#how">How it works</a></div></section></div><main class="_scroll_qlo5b_21" aria-label="Detent"></main></div>
     <div class="content" id="content">
     <!-- HOW: a console you scrub through with the scroll -->
     <section class="con" id="how" aria-label="How it works">

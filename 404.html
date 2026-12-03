@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Page not found | Detent</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="preload" href="/fonts/instrument-sans-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <style>
+    @font-face { font-family: "Instrument Sans"; font-weight: 400 700; font-stretch: 75% 100%; font-display: swap; src: url(/fonts/instrument-sans-latin-standard-normal.woff2) format("woff2"); }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body { background: #000; color: #f3f2f0; font: 17px/1.5 "Instrument Sans", system-ui, sans-serif; display: grid; place-content: center; text-align: center; padding: 24px; -webkit-font-smoothing: antialiased; }
+    .dial { width: 120px; height: 120px; margin: 0 auto 36px; transform: rotate(-90deg); }
+    .dial circle { fill: none; stroke-width: 6; }
+    h1 { font-size: clamp(44px, 7vw, 88px); font-weight: 700; font-stretch: 80%; letter-spacing: -0.03em; line-height: 0.95; }
+    h1 span { color: #f07a35; }
+    p { color: rgba(243, 242, 240, 0.6); margin: 18px auto 30px; max-width: 34ch; }
+    a { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 99px; background: #f3f2f0; color: #000; font-weight: 600; text-decoration: none; }
+    a:hover { background: #fff; }
+    a:focus-visible { outline: 2px solid #f07a35; outline-offset: 4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <svg class="dial" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" stroke="rgba(255,255,255,0.1)"/><circle cx="60" cy="60" r="52" stroke="#ff6b5f" stroke-linecap="round" pathLength="360" stroke-dasharray="360" stroke-dashoffset="236"/></svg>
+    <h1>This page <span>wasn't approved.</span></h1>
+    <p>There's nothing at this address. The page may have moved, or the link has a typo.</p>
+    <a href="/">Back to Detent</a>
+  </main>
+</body>
+</html>

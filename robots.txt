@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+# images made for Detent's social media posts, not pages
+Disallow: /media/
+
+Sitemap: https://detentdesk.com/sitemap.xml
