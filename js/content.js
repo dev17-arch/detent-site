@@ -233,7 +233,7 @@
   });
 
   /* ---------------------------------------- teams: rows unfold, hover image */
-  var rows = $$("#unfold .u"), rowIn = rows.map(function (r) { return $(".u__in", r); });
+  var rows = $$(".unfold .u"), rowIn = rows.map(function (r) { return $(".u__in", r); });
   function unfoldFrame() {
     if (reduce || !rows.length) return;
     // read every position first, then write, so the browser lays out the page once
@@ -259,9 +259,9 @@
       });
       r.addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; });
     });
-    $("#unfold").addEventListener("pointerleave", function () { live = false; cur.classList.remove("is-on"); });
+    $$(".unfold").forEach(function (u) { u.addEventListener("pointerleave", function () { live = false; cur.classList.remove("is-on"); }); });
     // fetch the photos once the section is near, so the first hover is instant
-    onIn($("#unfold"), function () { ["graphite", "silver", "top", "desk"].forEach(function (n) { new Image().src = "img/rows/" + n + ".webp"; }); });
+    onIn($(".unfold"), function () { ["graphite", "silver", "top", "desk"].forEach(function (n) { new Image().src = "img/rows/" + n + ".webp"; }); });
   }
 
   /* ------------------------------------------ pricing: cards stack up */
