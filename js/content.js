@@ -76,7 +76,7 @@
     ["<b>#4810 blocked</b>terraform destroy<br>prev e04c…9b13", "<b>#4811 let through</b>npm test<br>prev 9f3a…c21e"].forEach(function (h) { var li = document.createElement("li"); li.innerHTML = h; mini.appendChild(li); });
   }
   function consoleFrame() {
-    if (!con) return;
+    if (!con || !screen) return;
     var p = progress(con), s = Math.min(4, Math.floor(p * 5)), sub = p * 5 - s;
     ticks.forEach(function (t, i) { t.style.setProperty("--f", i < s ? 1 : i === s ? clamp(sub) : 0); });
     if (s !== step) {
@@ -144,7 +144,7 @@
   /* -------------------------------------------------------------- phone */
   var phoneSec = $("#phone"), ph = $("#ph"), fidText = $("#fidText");
   function phoneFrame() {
-    if (!phoneSec) return;
+    if (!phoneSec || !ph) return;
     var p = progress(phoneSec);
     var turn = smooth(0, 0.45, p);
     if (!reduce) ph.style.transform = "rotateY(" + (-38 * (1 - turn)).toFixed(2) + "deg) rotateX(" + (14 * (1 - turn)).toFixed(2) + "deg) rotateZ(" + (-6 * (1 - turn)).toFixed(2) + "deg) translateY(" + (60 * (1 - turn)).toFixed(1) + "px)";
@@ -157,12 +157,26 @@
   }
 
   /* ------------------------------------------------------------ marquee */
-  var marq = $("#agentsx"), row1 = $("#row1"), row2 = $("#row2");
+  // each row drifts on its own (row one left, row two right) and scrolling pushes it
+  // further; the names are written twice, so the loop wraps at half the row's width
+  var marq = $("#agentsx"), row1 = $("#row1"), row2 = $("#row2"), drift = 0, mOn = false, mLast = 0, mRaf = 0;
+  function wrap(x, w) { return w > 0 ? ((x % w) + w) % w : 0; }
   function marqFrame() {
-    if (!marq || reduce) return;
-    var p = progress(marq);
-    row1.style.transform = "translateX(" + (-p * (row1.scrollWidth - innerWidth) * 0.6).toFixed(1) + "px)";
-    row2.style.transform = "translateX(" + (-(1 - p) * (row2.scrollWidth - innerWidth) * 0.6).toFixed(1) + "px)";
+    if (!marq || !row1 || !row2 || reduce) return;
+    var p = progress(marq), push = p * innerWidth * 0.9;
+    row1.style.transform = "translateX(" + (-wrap(drift + push, row1.scrollWidth / 2)).toFixed(1) + "px)";
+    row2.style.transform = "translateX(" + (wrap(drift + push, row2.scrollWidth / 2) - row2.scrollWidth / 2).toFixed(1) + "px)";
+  }
+  function marqTick(now) {
+    drift += Math.min(64, now - (mLast || now)) * 0.08; mLast = now;
+    marqFrame();
+    mRaf = mOn ? requestAnimationFrame(marqTick) : 0;
+  }
+  if (marq && row1 && row2 && !reduce && "IntersectionObserver" in window) {
+    new IntersectionObserver(function (es) {
+      mOn = es[0].isIntersecting;
+      if (mOn && !mRaf) { mLast = 0; mRaf = requestAnimationFrame(marqTick); }
+    }).observe(marq);
   }
 
   /* ------------------------------------------------------------- ledger */
@@ -290,7 +304,9 @@
   });
 
   var ticking = false;
-  function frame() { ticking = false; consoleFrame(); phoneFrame(); marqFrame(); unfoldFrame(); stackFrame(); }
+  // each piece runs on its own, so a problem in one never freezes the others
+  var parts = [consoleFrame, phoneFrame, marqFrame, unfoldFrame, stackFrame];
+  function frame() { ticking = false; parts.forEach(function (f) { try { f(); } catch (e) { if (window.console) console.error(e); } }); }
   addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
   addEventListener("resize", frame);
   frame();
