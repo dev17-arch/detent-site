@@ -38,8 +38,8 @@
       ]
     }
     </script>
-    <script type="module" crossorigin src="./assets/index-Bc1Gt-YU.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DVaKJpaN.css">
+    <script type="module" crossorigin src="./assets/index-CqBDvzAa.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-38oEXPm3.css">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Won't this slow my agents down?","acceptedAnswer":{"@type":"Answer","text":"No. By default Detent only asks before steps that can't be undone, like a force push, a deploy or a merge into main. Everything else goes straight through, and finished work can wait for review while the agent moves on."}},{"@type":"Question","name":"Can an agent approve its own request?","acceptedAnswer":{"@type":"Answer","text":"No. A risky step only goes ahead after a turn and press on the device, or a passkey check with your face, fingerprint or PIN on your phone. Nothing an agent prints or sends can do either."}},{"@type":"Question","name":"Does anything leave my computer?","acceptedAnswer":{"@type":"Answer","text":"Not for individuals: there is no account and no cloud service. Companies connect computers to their own Detent server, which they can run inside their own network."}},{"@type":"Question","name":"What happens if Detent is unplugged?","acceptedAnswer":{"@type":"Answer","text":"Nothing changes for your agent. If nobody answers within 110 seconds, it shows its normal approval prompt on screen."}},{"@type":"Question","name":"Does Detent help with audits and AI rules?","acceptedAnswer":{"@type":"Answer","text":"It keeps the record auditors ask for: the person's name, the date and time, and what the decision meant, each line chained to the one before. Holding the button to stop every agent is the kind of stop control the EU AI Act describes. Detent is one control, not a certificate; what applies to you depends on your company."}},{"@type":"Question","name":"When does it ship?","acceptedAnswer":{"@type":"Answer","text":"The working prototype is being built now. The Kickstarter follows once developers have used it daily. Follow the Kickstarter page to hear the date first."}}]}</script>
   </head>
   <body class="is-locked">
@@ -157,60 +157,52 @@
       <ol class="blocks" id="blocks"></ol>
     </section>
 
-    <!-- AUDIENCE -->
+    <!-- AUDIENCE: rows unfold as you scroll; hovering one fills it and a photo follows the cursor -->
     <section class="split" id="teams">
       <h2 class="big rv"><span>Built for one desk, or ten thousand.</span></h2>
-      <div class="split__cols">
-        <div class="col">
-          <p class="col__n"><b data-count="1">1</b> desk</p>
-          <p class="col__who">For developers</p>
-          <ul>
-            <li><h3>Runs on your computer</h3><p>No account, no cloud. The software listens only to your own machine.</p></li>
-            <li><h3>Your rules</h3><p>Move a command you trust down a level, or add your own deploy script to the high-risk list.</p></li>
-            <li><h3>Fails safe</h3><p>Unplugged or no answer in 110 seconds, and your agent asks on screen the way it always did.</p></li>
-            <li><h3>Review the result</h3><p>Queue a finished merge or deploy and keep working. It runs only once you approve it.</p></li>
-          </ul>
-        </div>
-        <div class="col">
-          <p class="col__n"><b data-count="10000">10,000</b> desks</p>
-          <p class="col__who">For companies</p>
-          <ul>
-            <li><h3>Company rules everywhere</h3><p>Set what needs approval once; every developer's computer follows it. Rule packs for banking, healthcare, pharma and e-commerce.</p></li>
-            <li><h3>Your server, your sign-in</h3><p>Runs inside your network, with Okta, Entra ID or Google sign-in and directory sync that removes leavers at once.</p></li>
-            <li><h3>Two-person approval</h3><p>Payments, production deploys or changes to the rules themselves can need a second approver.</p></li>
-            <li><h3>Audit-ready</h3><p>Reports for SOC 2, FINRA, FDA Part 11 and the EU AI Act, plus Splunk, Datadog, Jira, ServiceNow, Teams and GitHub.</p></li>
-          </ul>
-        </div>
+      <div class="split__heads">
+        <p class="col__n"><b data-count="1">1</b> desk <span>For developers</span></p>
+        <p class="col__n"><b data-count="10000">10,000</b> desks <span>For companies</span></p>
       </div>
+      <ol class="unfold" id="unfold">
+        <li class="u" data-img="img/rows/graphite.webp"><div class="u__in"><span class="u__n">01</span><div class="u__t"><h3>Runs on your computer</h3><span class="u__who">For developers</span></div><p>No account, no cloud. The software listens only to your own machine.</p></div></li>
+        <li class="u" data-img="img/rows/top.webp"><div class="u__in"><span class="u__n">02</span><div class="u__t"><h3>Your rules</h3><span class="u__who">For developers</span></div><p>Move a command you trust down a level, or add your own deploy script to the high-risk list.</p></div></li>
+        <li class="u" data-img="img/rows/silver.webp"><div class="u__in"><span class="u__n">03</span><div class="u__t"><h3>Fails safe</h3><span class="u__who">For developers</span></div><p>Unplugged or no answer in 110 seconds, and your agent asks on screen the way it always did.</p></div></li>
+        <li class="u" data-img="img/rows/desk.webp"><div class="u__in"><span class="u__n">04</span><div class="u__t"><h3>Review the result</h3><span class="u__who">For developers</span></div><p>Queue a finished merge or deploy and keep working. It runs only once you approve it.</p></div></li>
+        <li class="u" data-img="img/rows/silver.webp"><div class="u__in"><span class="u__n">05</span><div class="u__t"><h3>Company rules everywhere</h3><span class="u__who">For companies</span></div><p>Set what needs approval once; every developer's computer follows it. Rule packs for banking, healthcare, pharma and e-commerce.</p></div></li>
+        <li class="u" data-img="img/rows/graphite.webp"><div class="u__in"><span class="u__n">06</span><div class="u__t"><h3>Your server, your sign-in</h3><span class="u__who">For companies</span></div><p>Runs inside your network, with Okta, Entra ID or Google sign-in and directory sync that removes leavers at once.</p></div></li>
+        <li class="u" data-img="img/rows/top.webp"><div class="u__in"><span class="u__n">07</span><div class="u__t"><h3>Two-person approval</h3><span class="u__who">For companies</span></div><p>Payments, production deploys or changes to the rules themselves can need a second approver.</p></div></li>
+        <li class="u" data-img="img/rows/desk.webp"><div class="u__in"><span class="u__n">08</span><div class="u__t"><h3>Audit-ready</h3><span class="u__who">For companies</span></div><p>Reports for SOC 2, FINRA, FDA Part 11 and the EU AI Act, plus Splunk, Datadog, Jira, ServiceNow, Teams and GitHub.</p></div></li>
+      </ol>
+      <div class="u__cursor" id="uCursor" aria-hidden="true"><img alt="" width="720" height="424" /></div>
       <p class="note">Detent for Teams is in early testing. <a href="#waitlist">Join the waitlist</a> and mention your company to try it free.</p>
     </section>
 
-    <!-- PRICING: the price climbs the later you come -->
+    <!-- PRICING: three cards that slide up and stack over each other as you scroll -->
     <section class="ladder" id="pricing">
       <div class="ladder__head">
         <h2 class="big rv"><span>Back it early, pay less.</span></h2>
         <p>Planned prices in US dollars. The earlier you come in, the less you pay.</p>
       </div>
-      <div class="rungs" id="rungs">
-        <svg class="rungs__line" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path id="rungPath" d="M0 298 L333 298 L333 231 L666 231 L666 162 L1000 162" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg>
-        <div class="rung rung--hl"><p class="when">First 100 Kickstarter backers</p><b>$149</b><h3>Early bird</h3><p>Detent in graphite or silver, with a USB-C cable.</p></div>
-        <div class="rung"><p class="when">Rest of the campaign</p><b>$169</b><h3>Campaign</h3><p>Every backer after the first 100.</p></div>
-        <div class="rung"><p class="when">After it ships</p><b>$199</b><h3>Store</h3><p>The software for one Detent is always free.</p></div>
+      <div class="stack" id="stack">
+        <article class="card card--hl"><div class="card__price"><p class="when">First 100 Kickstarter backers</p><b>$149</b></div><div class="card__body"><h3>Early bird</h3><p>Detent in graphite or silver, with a USB-C cable. The best price it will ever have.</p></div></article>
+        <article class="card"><div class="card__price"><p class="when">Rest of the campaign</p><b>$169</b></div><div class="card__body"><h3>Campaign</h3><p>Every backer after the first 100, until the campaign ends.</p></div></article>
+        <article class="card"><div class="card__price"><p class="when">After it ships</p><b>$199</b></div><div class="card__body"><h3>Store</h3><p>The regular price. The software for one Detent is always free.</p></div></article>
       </div>
       <div class="teamsprice"><h3>Teams</h3><p><b>$15</b> per developer, per month. Company rules on every computer, approval records and passkey approvals. Regulated plan from $39.</p></div>
       <div class="cta"><a class="btn solid" data-ks href="#waitlist"><i></i>Back it on Kickstarter</a></div>
     </section>
 
-    <!-- FAQ -->
+    <!-- FAQ: answers open on hover (or tap), with the row shifting slightly -->
     <section class="faq" id="faq">
       <h2 class="h rv"><span>Questions</span></h2>
-      <div>
-        <details><summary>Won't this slow my agents down?</summary><p>No. By default Detent only asks before steps that can't be undone, like a force push, a deploy or a merge into main. Everything else goes straight through, and finished work can wait for review while the agent moves on.</p></details>
-        <details><summary>Can an agent approve its own request?</summary><p>No. A risky step only goes ahead after a turn and press on the device, or a passkey check with your face, fingerprint or PIN on your phone. Nothing an agent prints or sends can do either.</p></details>
-        <details><summary>Does anything leave my computer?</summary><p>Not for individuals: there is no account and no cloud service. Companies connect computers to their own Detent server, which they can run inside their own network.</p></details>
-        <details><summary>What happens if Detent is unplugged?</summary><p>Nothing changes for your agent. If nobody answers within 110 seconds, it shows its normal approval prompt on screen.</p></details>
-        <details><summary>Does Detent help with audits and AI rules?</summary><p>It keeps the record auditors ask for: the person's name, the date and time, and what the decision meant, each line chained to the one before. Holding the button to stop every agent is the kind of stop control the EU AI Act describes. Detent is one control, not a certificate; what applies to you depends on your company.</p></details>
-        <details><summary>When does it ship?</summary><p>The working prototype is being built now. The Kickstarter follows once developers have used it daily. Follow the Kickstarter page to hear the date first.</p></details>
+      <div class="qas" id="qas">
+        <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa0" id="qq0"><span>Won't this slow my agents down?</span><i aria-hidden="true"></i></button></h3><div class="qa__a" id="qa0" role="region" aria-labelledby="qq0"><div><p>No. By default Detent only asks before steps that can't be undone, like a force push, a deploy or a merge into main. Everything else goes straight through, and finished work can wait for review while the agent moves on.</p></div></div></div>
+        <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa1" id="qq1"><span>Can an agent approve its own request?</span><i aria-hidden="true"></i></button></h3><div class="qa__a" id="qa1" role="region" aria-labelledby="qq1"><div><p>No. A risky step only goes ahead after a turn and press on the device, or a passkey check with your face, fingerprint or PIN on your phone. Nothing an agent prints or sends can do either.</p></div></div></div>
+        <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa2" id="qq2"><span>Does anything leave my computer?</span><i aria-hidden="true"></i></button></h3><div class="qa__a" id="qa2" role="region" aria-labelledby="qq2"><div><p>Not for individuals: there is no account and no cloud service. Companies connect computers to their own Detent server, which they can run inside their own network.</p></div></div></div>
+        <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa3" id="qq3"><span>What happens if Detent is unplugged?</span><i aria-hidden="true"></i></button></h3><div class="qa__a" id="qa3" role="region" aria-labelledby="qq3"><div><p>Nothing changes for your agent. If nobody answers within 110 seconds, it shows its normal approval prompt on screen.</p></div></div></div>
+        <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa4" id="qq4"><span>Does Detent help with audits and AI rules?</span><i aria-hidden="true"></i></button></h3><div class="qa__a" id="qa4" role="region" aria-labelledby="qq4"><div><p>It keeps the record auditors ask for: the person's name, the date and time, and what the decision meant, each line chained to the one before. Holding the button to stop every agent is the kind of stop control the EU AI Act describes. Detent is one control, not a certificate; what applies to you depends on your company.</p></div></div></div>
+        <div class="qa"><h3><button class="qa__q" type="button" aria-expanded="false" aria-controls="qa5" id="qq5"><span>When does it ship?</span><i aria-hidden="true"></i></button></h3><div class="qa__a" id="qa5" role="region" aria-labelledby="qq5"><div><p>The working prototype is being built now. The Kickstarter follows once developers have used it daily. Follow the Kickstarter page to hear the date first.</p></div></div></div>
       </div>
     </section>
 

@@ -231,11 +231,66 @@
       (function step(now) { var p = clamp((now - t0) / 1600), e = 1 - Math.pow(1 - p, 3); b.textContent = Math.round(to * e).toLocaleString("en-US"); if (p < 1) requestAnimationFrame(step); })(t0);
     });
   });
-  var rungs = $("#rungs"), rungPath = $("#rungPath");
-  function ladderFrame() { if (!rungs) return; var r = rungs.getBoundingClientRect(); rungPath.style.strokeDashoffset = (100 - 100 * smooth(innerHeight * 0.95, innerHeight * 0.25, r.top + r.height * 0.4)).toFixed(1); }
+
+  /* ---------------------------------------- teams: rows unfold, hover image */
+  var rows = $$("#unfold .u"), rowIn = rows.map(function (r) { return $(".u__in", r); });
+  function unfoldFrame() {
+    if (reduce || !rows.length) return;
+    // read every position first, then write, so the browser lays out the page once
+    var tops = rows.map(function (r) { return r.getBoundingClientRect().top; });
+    tops.forEach(function (t, i) { rowIn[i].style.setProperty("--u", smooth(innerHeight * 0.98, innerHeight * 0.62, t).toFixed(3)); });
+  }
+  var cur = $("#uCursor"), curImg = cur && $("img", cur), fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (cur && fine && !reduce) {
+    var mx = 0, my = 0, cx = 0, cy = 0, live = false, raf2 = 0;
+    var follow = function () {
+      cx += (mx - cx) * 0.16; cy += (my - cy) * 0.16;
+      cur.style.left = cx.toFixed(1) + "px"; cur.style.top = cy.toFixed(1) + "px";
+      cur.style.setProperty("--rot", ((mx - cx) * 0.04).toFixed(2) + "deg");
+      if (live || Math.abs(mx - cx) > 0.5 || Math.abs(my - cy) > 0.5) raf2 = requestAnimationFrame(follow); else raf2 = 0;
+    };
+    rows.forEach(function (r) {
+      r.addEventListener("pointerenter", function (e) {
+        var src = r.getAttribute("data-img");
+        if (curImg.getAttribute("src") !== src) curImg.setAttribute("src", src);
+        if (!live) { cx = mx = e.clientX; cy = my = e.clientY; }
+        live = true; cur.classList.add("is-on");
+        if (!raf2) raf2 = requestAnimationFrame(follow);
+      });
+      r.addEventListener("pointermove", function (e) { mx = e.clientX; my = e.clientY; });
+    });
+    $("#unfold").addEventListener("pointerleave", function () { live = false; cur.classList.remove("is-on"); });
+    // fetch the photos once the section is near, so the first hover is instant
+    onIn($("#unfold"), function () { ["graphite", "silver", "top", "desk"].forEach(function (n) { new Image().src = "img/rows/" + n + ".webp"; }); });
+  }
+
+  /* ------------------------------------------ pricing: cards stack up */
+  var cards = $$("#stack .card");
+  function stackFrame() {
+    if (reduce || !cards.length) return;
+    var tops = cards.map(function (c) { return c.getBoundingClientRect().top; });
+    cards.forEach(function (c, i) {
+      // once the next card starts sliding over this one, this one shrinks back and dims a little
+      var next = tops[i + 1];
+      var cover = next === undefined ? 0 : smooth(innerHeight, tops[i] + 60, next);
+      c.style.setProperty("--s", (1 - cover * 0.05 * (cards.length - i - 1)).toFixed(4));
+      c.style.setProperty("--b", (1 - cover * 0.35).toFixed(3));
+    });
+  }
+
+  /* --------------------------------------- faq: open on hover or tap */
+  $$(".qa").forEach(function (qa) {
+    var btn = $(".qa__q", qa), pinned = false;
+    var set = function (open) { qa.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", open ? "true" : "false"); };
+    btn.addEventListener("click", function () { pinned = !qa.classList.contains("is-open") || !pinned; set(pinned); });
+    if (fine) {
+      qa.addEventListener("pointerenter", function () { set(true); });
+      qa.addEventListener("pointerleave", function () { if (!pinned) set(false); });
+    }
+  });
 
   var ticking = false;
-  function frame() { ticking = false; consoleFrame(); phoneFrame(); marqFrame(); ladderFrame(); }
+  function frame() { ticking = false; consoleFrame(); phoneFrame(); marqFrame(); unfoldFrame(); stackFrame(); }
   addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
   addEventListener("resize", frame);
   frame();
