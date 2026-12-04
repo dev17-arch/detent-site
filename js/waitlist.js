@@ -100,6 +100,7 @@
       }
     }
     form.hidden = true;
+    form.style.display = "none"; // the form's CSS display overrides [hidden]
     done.hidden = false;
   }
 
@@ -155,6 +156,7 @@
     form.reset();
     done.hidden = true;
     form.hidden = false;
+    form.style.display = "";
     email.focus();
   });
 })();
