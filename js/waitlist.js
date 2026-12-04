@@ -1,6 +1,6 @@
-/* Waitlist. Entries go to the Detent Google Form, so anyone can join without an account.
-   The page checks the email, then opens the form in a new tab with every answer filled
-   in; the visitor presses Submit there. If the new tab is blocked, a link does the same. */
+/* Waitlist. Entries go straight to the Detent Google Form in the background, so joining
+   is one step and the visitor never leaves the page. If that request fails, the old
+   route opens the form in a new tab with every answer filled in. */
 (function () {
   "use strict";
 
@@ -60,8 +60,45 @@
     return p;
   }
 
-  function showDone(address) {
+  var SHARE_URL = "https://detentdesk.com/";
+  var SHARE_TEXT = "Found a control panel for AI coding agents. Only the risky steps ask.";
+
+  function showDone(address, oneStep) {
     doneEmail.textContent = address;
+    if (oneStep) {
+      var h = done.querySelector("h3");
+      var p = done.querySelector("p");
+      if (h) h.textContent = "You're on the list.";
+      if (p) {
+        p.textContent = "";
+        p.appendChild(document.createTextNode("We'll write to "));
+        var b = document.createElement("b");
+        b.textContent = address;
+        p.appendChild(b);
+        p.appendChild(document.createTextNode(" the moment the campaign opens. Know a developer who runs agents? Send them Detent."));
+      }
+      if (!done.querySelector(".wl__share")) {
+        var row = document.createElement("p");
+        row.className = "wl__share";
+        var x = document.createElement("a");
+        x.href = "https://x.com/intent/post?text=" + encodeURIComponent(SHARE_TEXT) + "&url=" + encodeURIComponent(SHARE_URL);
+        x.target = "_blank";
+        x.rel = "noopener";
+        x.textContent = "Share on X";
+        var copy = document.createElement("button");
+        copy.type = "button";
+        copy.className = "link";
+        copy.textContent = "Copy link";
+        copy.addEventListener("click", function () {
+          var ok = function () { copy.textContent = "Link copied"; };
+          try { navigator.clipboard.writeText(SHARE_URL).then(ok, function () {}); } catch (err) { /* no clipboard */ }
+        });
+        row.appendChild(x);
+        row.appendChild(document.createTextNode(" \u00b7 "));
+        row.appendChild(copy);
+        done.insertBefore(row, again || null);
+      }
+    }
     form.hidden = true;
     done.hidden = false;
   }
@@ -80,23 +117,38 @@
     status.appendChild(document.createTextNode(", your answers are already filled in."));
   }
 
+  function openForm(address) {
+    // Old route: open the Google Form with the answers filled in (visitor presses Submit there).
+    var params = answers(address);
+    params.append("usp", "pp_url");
+    var win = null;
+    try { win = window.open(FORM + "viewform?" + params.toString(), "_blank"); } catch (err) { win = null; }
+    if (!win) { fallback(answers(address)); return; }
+    try { win.opener = null; } catch (err) { /* cross-origin already */ }
+    say(status, "");
+    showDone(address, false);
+  }
+
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     if (busy) return;
     var address = validEmail();
     if (!address) { email.focus(); return; }
     address = address.toLowerCase();
-    var params = answers(address);
-
-    // Open the Google Form with the answers filled in. This has to happen inside the click,
-    // or the browser treats it as a pop-up and blocks it.
-    params.append("usp", "pp_url");
-    var win = null;
-    try { win = window.open(FORM + "viewform?" + params.toString(), "_blank"); } catch (err) { win = null; }
-    if (!win) { fallback(answers(address)); return; }
-    try { win.opener = null; } catch (err) { /* cross-origin already, nothing to clear */ }
-    say(status, "");
-    showDone(address);
+    if (!window.fetch) { openForm(address); return; }
+    busy = true;
+    submit.disabled = true;
+    say(status, "Adding you...");
+    fetch(FORM + "formResponse", { method: "POST", mode: "no-cors", body: answers(address) })
+      .then(function () {
+        say(status, "");
+        showDone(address, true);
+        try { if (window.fbq) window.fbq("track", "Lead"); } catch (err) { /* no ad tag */ }
+      }, function () {
+        say(status, "");
+        openForm(address);
+      })
+      .then(function () { busy = false; submit.disabled = false; });
   });
 
   if (again) again.addEventListener("click", function () {
